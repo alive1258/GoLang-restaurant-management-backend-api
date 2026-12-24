@@ -1,0 +1,10 @@
+bin/
+.env
+*.exe
+*.test
+*.out
+vendor/
+.idea/
+.vscode/
+.DS_Store
+coverage.out
