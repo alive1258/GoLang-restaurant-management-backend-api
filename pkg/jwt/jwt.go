@@ -3,6 +3,7 @@ package jwt
 import (
 	"errors"
 	"time"
+
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 )
@@ -15,9 +16,12 @@ type Claims struct {
 	jwt.RegisteredClaims
 }
 
-func GenerateAccessToken(secret string, userID uuid.UUID, email string, rid, bid uuid.UUID, expiry time.Duration) (string, error) {
+func GenerateAccessToken(secret string, userID uuid.UUID, email string, restaurantID, branchID uuid.UUID, expiry time.Duration) (string, error) {
 	claims := &Claims{
-		UserID: userID, Email: email, RestaurantID: rid, BranchID: bid,
+		UserID:       userID,
+		Email:        email,
+		RestaurantID: restaurantID,
+		BranchID:     branchID,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(expiry)),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),
@@ -29,9 +33,9 @@ func GenerateAccessToken(secret string, userID uuid.UUID, email string, rid, bid
 
 func GenerateRefreshToken(secret string, userID uuid.UUID, expiry time.Duration) (string, error) {
 	claims := &jwt.RegisteredClaims{
-		Subject: userID.String(),
+		Subject:   userID.String(),
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(expiry)),
-		IssuedAt: jwt.NewNumericDate(time.Now()),
+		IssuedAt:  jwt.NewNumericDate(time.Now()),
 	}
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(secret))
 }
@@ -43,7 +47,11 @@ func ValidateToken(tokenStr, secret string) (*Claims, error) {
 		}
 		return []byte(secret), nil
 	})
-	if err != nil { return nil, err }
-	if c, ok := token.Claims.(*Claims); ok && token.Valid { return c, nil }
+	if err != nil {
+		return nil, err
+	}
+	if c, ok := token.Claims.(*Claims); ok && token.Valid {
+		return c, nil
+	}
 	return nil, errors.New("invalid token")
 }
