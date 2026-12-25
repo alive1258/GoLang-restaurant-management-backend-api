@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"sync"
 	"time"
+
 	"github.com/labstack/echo/v4"
 )
 
@@ -31,7 +32,9 @@ func RateLimit(max int, window time.Duration) echo.MiddlewareFunc {
 			v.count++
 			if v.count > max {
 				mu.Unlock()
-				return c.JSON(http.StatusTooManyRequests, map[string]interface{}{"success": false, "message": "too many requests"})
+				return c.JSON(http.StatusTooManyRequests, map[string]interface{}{
+					"success": false, "message": "too many requests",
+				})
 			}
 			mu.Unlock()
 			return next(c)
