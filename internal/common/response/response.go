@@ -1,6 +1,10 @@
 package response
 
-import "github.com/labstack/echo/v4"
+import (
+	"net/http"
+
+	"github.com/labstack/echo/v4"
+)
 
 type APIResponse struct {
 	Success bool        `json:"success"`
@@ -18,5 +22,5 @@ func Fail(c echo.Context, status int, message string, err interface{}) error {
 }
 
 func InternalError(c echo.Context) error {
-	return Fail(c, 500, "Internal server error", nil)
+	return Fail(c, http.StatusInternalServerError, "Internal server error", nil)
 }
