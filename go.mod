@@ -13,4 +13,8 @@ require (
     gorm.io/datatypes v1.2.5
     gorm.io/driver/postgres v1.5.11
     gorm.io/gorm v1.25.12
+	// go.mod 新增
+github.com/RumenDamyanov/go-chatbot v1.0.1
+github.com/nostosx/agentx-contrib/pgvector // RAG 向量存储
+trpc.group/trpc-go/trpc-agent-go // Agent 框架（可选）
 )
